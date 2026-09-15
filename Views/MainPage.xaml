@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MemoApp.MainPage"
+             xmlns:vm="clr-namespace:MemoApp.ViewModels"
+             x:DataType="vm:MainViewModel">
+
+    <VerticalStackLayout HorizontalOptions="Fill" Margin="25, 20">
+        <Label Text="Gra w pamięć" 
+               FontSize="20"
+               HorizontalOptions="Center"
+               Margin="0, 0, 0, 20"/>
+        <Border Padding="15" Stroke="{StaticResource Primary}" StrokeShape="5">
+            <VerticalStackLayout>
+                <Button Text="Nowa gra" Margin="0, 0, 0, 20" Command="{Binding NewGameCommand}"/>
+                <Picker Title="Poziom trudności" 
+                        ItemsSource="{Binding GameLevels}"
+                        SelectedItem="{Binding SelectedLevel}"/>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+
+</ContentPage>
