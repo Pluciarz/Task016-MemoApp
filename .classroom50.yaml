@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "5d"
+assignment: "task16-memoapp"
+owner:
+  username: "Pluciarz"
+  id: 124045496
+  accepted_at: "2026-09-15T09:23:52Z"
+source:
+  owner: "zsl-adwim"
+  owner_id: 236060127
+  repo: "BM-ADWiM-Task016_MemoApp"
+  branch: "main"
