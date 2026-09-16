@@ -18,7 +18,7 @@ namespace MemoApp
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
             builder.Services.AddSingleton<MainViewModel>();
-            builder.Services.AddSingleton<MemoryViewModel>();
+            builder.Services.AddTransient<MemoryViewModel>();
 
 #if DEBUG
     		builder.Logging.AddDebug();

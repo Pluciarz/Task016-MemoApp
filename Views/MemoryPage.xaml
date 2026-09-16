@@ -3,7 +3,38 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MemoApp.Views.MemoryPage"
              xmlns:vm="clr-namespace:MemoApp.ViewModels"
+             xmlns:models="clr-namespace:MemoApp.Models"
              x:DataType="vm:MemoryViewModel"
-             Title="MemoryPage">
-    
+             x:Name="Page"
+             BackgroundColor="#111111">
+
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Margin="10,0,10,8">
+            <Label Text="{Binding ElapsedText}" TextColor="White" HorizontalOptions="Start" FontSize="30" />
+            <Label Text="{Binding AttemptsText}" TextColor="White" HorizontalOptions="End" Grid.Column="1" FontSize="30" />
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Cards}" ItemSizingStrategy="MeasureAllItems" VerticalOptions="Fill" Margin="-65,0,0,0">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" 
+                         Span="4" 
+                         HorizontalItemSpacing="12" 
+                         VerticalItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CardModel">
+                    <ImageButton Source="{Binding DisplaySource}"
+                                     CommandParameter="{Binding .}"
+                                     Command="{Binding Source={x:Reference Page}, Path=BindingContext.SelectCardCommand}"
+                                     Aspect="AspectFill"
+                                     BackgroundColor="Transparent"
+                                     IsEnabled="{Binding Enabled}"
+                                     WidthRequest="400" HeightRequest="400"
+                                     HorizontalOptions="Center" VerticalOptions="Center"
+                                     CornerRadius="12"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
 </ContentPage>

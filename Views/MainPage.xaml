@@ -5,9 +5,9 @@
              xmlns:vm="clr-namespace:MemoApp.ViewModels"
              x:DataType="vm:MainViewModel">
 
-    <VerticalStackLayout HorizontalOptions="Fill" Margin="25, 20">
+    <VerticalStackLayout HorizontalOptions="Fill" Margin="90, 30">
         <Label Text="Gra w pamięć" 
-               FontSize="20"
+               FontSize="40"
                HorizontalOptions="Center"
                Margin="0, 0, 0, 20"/>
         <Border Padding="15" Stroke="{StaticResource Primary}" StrokeShape="5">
