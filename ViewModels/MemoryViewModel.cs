@@ -138,29 +138,25 @@ namespace MemoApp.ViewModels
 
         private bool CanSelect() => _currentlySelected.Count < 2;
 
-        private void CheckFinished()
+        private async Task CheckFinished()
         {
             if (Cards.All(c => c.Matched))
             {
                 _finished = true;
                 try { _timer?.Dispose(); } catch { }
-
-                MainThread.BeginInvokeOnMainThread(async () =>
+                var message = $"Ukończyłeś grę w {Elapsed:mm\\:ss} przy {Attempts} próbach.";
+                var restart = await Application.Current.MainPage.DisplayAlertAsync("Koniec gry!", message, "Zacznij od początku", "Wróć do menu");
+                if (restart)
                 {
-                    var message = $"Ukończyłeś grę w {Elapsed:mm\\:ss} przy {Attempts} próbach.";
-                    var restart = await Application.Current.MainPage.DisplayAlert("Koniec gry!", message, "Zacznij od początku", "Wróć do menu");
-                    if (restart)
+                    if (Level.HasValue)
                     {
-                        if (Level.HasValue)
-                        {
-                            InitializeCards(Level.Value);
-                        }
+                        InitializeCards(Level.Value);
                     }
-                    else
-                    {
-                        await Shell.Current.GoToAsync("..");
-                    }
-                });
+                }
+                else
+                {
+                    await Shell.Current.GoToAsync("..");
+                }
             }
         }
 
